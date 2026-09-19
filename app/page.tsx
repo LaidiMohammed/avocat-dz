@@ -143,13 +143,13 @@ export default function Home() {
             <p className="mx-auto mt-3 max-w-xl text-white/60">Dépôt en 3 minutes, réponse sous 24h, suivi vérifiable par QR jusqu'à l'audience.</p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/client/nouvelle-demande"><Button size="lg">Déposer mon dossier <ArrowRight size={17} /></Button></Link>
-              <Link href="/avocat"><Button size="lg" variant="outline">Voir l'espace avocat</Button></Link>
+              <Link href="/suivi"><Button size="lg" variant="outline">Suivre mon dossier par ID</Button></Link>
             </div>
           </div>
         </Reveal>
         <footer className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-[13px] text-white/40 sm:flex-row">
           <p className="flex items-center gap-2"><Scale size={15} className="text-[#c9a86a]" /> ADALA.JUSTICE — {t.footer_tag}</p>
-          <div className="flex gap-5"><Link href="/verify/ADV-89F2" className="hover:text-white">Vérification QR</Link><Link href="/client" className="hover:text-white">Espace client</Link><Link href="/avocat" className="hover:text-white">Espace avocat</Link></div>
+          <div className="flex gap-5"><Link href="/verify/ADV-89F2" className="hover:text-white">Vérification QR</Link><Link href="/suivi" className="hover:text-white">Suivi dossier</Link><Link href="/client" className="hover:text-white">Espace client</Link></div>
         </footer>
       </section>
     </main>

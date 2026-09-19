@@ -2,6 +2,7 @@
 
 import { AudienceCalendar } from "@/components/calendar/AudienceCalendar";
 import { DashShell } from "@/components/layout/DashShell";
+import { AvocatGuard } from "@/components/avocat/AvocatGuard";
 import { Reveal } from "@/components/motion/reveal";
 import { ChargilyMock } from "@/components/payment/ChargilyMock";
 import { Badge } from "@/components/ui/primitives";
@@ -50,6 +51,7 @@ export default function BureauPage() {
   const nextStep: Partial<Record<DossierStatut, DossierStatut>> = { en_attente: "accepte", accepte: "en_cours", en_cours: "finalise" };
 
   return (
+    <AvocatGuard>
     <DashShell role="avocat">
       {/* En-tête bureau */}
       <Reveal>
@@ -196,5 +198,6 @@ export default function BureauPage() {
         </Reveal>
       </div>
     </DashShell>
+    </AvocatGuard>
   );
 }

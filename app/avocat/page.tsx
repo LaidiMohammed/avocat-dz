@@ -4,11 +4,13 @@ import { AudienceCalendar } from "@/components/calendar/AudienceCalendar";
 import { DashShell } from "@/components/layout/DashShell";
 import { KanbanBoard } from "@/components/kanban/KanbanBoard";
 import { Reveal } from "@/components/motion/reveal";
+import { AvocatGuard } from "@/components/avocat/AvocatGuard";
 import { Building2 } from "lucide-react";
 import Link from "next/link";
 
 export default function AvocatDashboard() {
   return (
+    <AvocatGuard>
     <DashShell role="avocat">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -27,5 +29,6 @@ export default function AvocatDashboard() {
       <Reveal className="mt-6"><KanbanBoard /></Reveal>
       <div className="mt-6"><AudienceCalendar /></div>
     </DashShell>
+    </AvocatGuard>
   );
 }

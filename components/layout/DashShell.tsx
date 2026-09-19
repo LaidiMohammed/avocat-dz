@@ -1,16 +1,19 @@
 "use client";
 
 import { useLang } from "@/lib/lang";
+import { lockAvocat } from "@/lib/secret";
+import { useRouter } from "next/navigation";
 import { useDossiers } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, Building2, CalendarDays, FolderKanban, Home, Languages, PlusCircle, QrCode, Scale, Search, CheckCheck } from "lucide-react";
+import { Bell, Building2, CalendarDays, FolderKanban, Home, Languages, Lock, PlusCircle, QrCode, Scale, Search, CheckCheck } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
 export function DashShell({ role, children }: { role: "client" | "avocat"; children: ReactNode }) {
   const path = usePathname();
+  const router = useRouter();
   const { lang, setLang } = useLang();
   const { notifications, unreadCount, markAllRead, dossiers } = useDossiers();
   const [showNotifs, setShowNotifs] = useState(false);
@@ -94,6 +97,11 @@ export function DashShell({ role, children }: { role: "client" | "avocat"; child
             <p className="flex items-center gap-1.5 font-bold text-[#e8cf9a]"><CalendarDays size={14} /> Prochaine audience</p>
             <p className="mt-1 text-white/65">{nextAudience ? `${new Date(nextAudience.dateAudience!).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} — ${nextAudience.id} ↗` : "Aucune — liée auto au statut"}</p>
           </Link>
+          {role === "avocat" && (
+            <button onClick={() => { lockAvocat(); router.push("/"); }} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-2xl border border-white/10 p-3 text-[13px] font-semibold text-white/50 transition hover:border-rose-400/40 hover:text-rose-300">
+              <Lock size={14} /> Verrouiller l'espace
+            </button>
+          )}
         </aside>
         <div className="min-w-0">{children}</div>
       </div>
